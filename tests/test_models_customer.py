@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 from decimal import Decimal
 from typing import Any
 
@@ -22,7 +22,7 @@ def test_customer_info_parses_bank_mock(load_mock: Callable[[str], Any]) -> None
     assert info.kpps == ["000000000"]
     assert info.status == CustomerStatus.ACTIVE
     assert info.category == CustomerCategory.OTHER
-    assert info.registration_date == datetime(2020, 1, 1, tzinfo=timezone.utc)
+    assert info.registration_date == datetime(2020, 1, 1, tzinfo=UTC)
     assert info.organization_form is not None
     assert info.organization_form.code == "00000"
 

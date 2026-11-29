@@ -14,3 +14,8 @@
 ### Changed
 - `client.customer.info()` переведён на официальный путь `GET /v2/customer-info`
   (было `/jp/v2/customer-info`).
+- Поддерживаются только Python 3.13–3.15: `requires-python = ">=3.13,<3.16"`,
+  классификаторы 3.10–3.12 убраны, Ruff `target-version` поднят до `py313`.
+- Подняты минимальные версии прямых зависимостей: build (hatchling, hatch-vcs),
+  runtime (httpx, pydantic) и dev (pytest, pytest-asyncio, pytest-cov, respx, ruff, mypy).
+- Управление зависимостями и CI переведены на uv; добавлен `uv.lock`.
