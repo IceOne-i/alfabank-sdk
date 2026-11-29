@@ -21,6 +21,7 @@ from alfabank.auth import ApiKeyAuth, BearerAuth, TokenProvider
 from alfabank.exceptions import AlfaBankConfigurationError
 from alfabank.resources.customer import CustomerResource
 from alfabank.resources.statements import StatementsResource
+from alfabank.resources.webhooks import WebhooksResource
 
 try:
     from alfabank._version import __version__ as _sdk_version
@@ -93,6 +94,7 @@ class AlfaBankClient:
         )
         self.statements = StatementsResource(self._transport)
         self.customer = CustomerResource(self._transport)
+        self.webhooks = WebhooksResource(self._transport)
 
     async def request(self, method: str, path: str, **kwargs: Any) -> Any:
         """Escape hatch: raw request to any endpoint, returns decoded JSON."""

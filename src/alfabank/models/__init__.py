@@ -21,6 +21,18 @@ from alfabank.models.statement import (
     SwiftTransfer,
     Transaction,
 )
+from alfabank.models.webhooks import (
+    Webhook,
+    WebhookActionType,
+    WebhookCreate,
+    WebhookData,
+    WebhookEvent,
+    WebhookObject,
+    WebhookPage,
+    WebhookPagePagination,
+    WebhookUpdate,
+    parse_webhook_events,
+)
 
 __all__ = [
     "Account",
@@ -40,4 +52,14 @@ __all__ = [
     "StatementSummary",
     "SwiftTransfer",
     "Transaction",
+    "Webhook",
+    "WebhookActionType",
+    "WebhookCreate",
+    "WebhookData",
+    "WebhookEvent",
+    "WebhookObject",
+    "WebhookPage",
+    "WebhookPagePagination",
+    "WebhookUpdate",
+    "parse_webhook_events",
 ]

@@ -1,5 +1,5 @@
 # ruff: noqa: RUF002
-"""Models for GET /jp/v2/customer-info."""
+"""Models for GET /v2/customer-info."""
 
 from __future__ import annotations
 
@@ -88,7 +88,7 @@ class Account(_AlfaBase):
 
 
 class CustomerInfo(_AlfaBase):
-    """Профиль организации (GET /jp/v2/customer-info)."""
+    """Профиль организации (GET /v2/customer-info)."""
 
     organization_id: str | None = None
     full_name: str | None = None
