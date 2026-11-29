@@ -42,7 +42,7 @@ def test_rejects_empty_credentials() -> None:
 async def test_api_key_auth_end_to_end(
     mock_api: respx.MockRouter, load_mock: Callable[[str], Any]
 ) -> None:
-    route = mock_api.get("/api/jp/v2/customer-info").mock(
+    route = mock_api.get("/api/v2/customer-info").mock(
         return_value=httpx.Response(
             200, json=load_mock("customer-info/customer-info-v2.json")
         )
@@ -54,7 +54,7 @@ async def test_api_key_auth_end_to_end(
 
 
 async def test_access_token_auth_end_to_end(mock_api: respx.MockRouter) -> None:
-    route = mock_api.get("/api/jp/v2/customer-info").mock(
+    route = mock_api.get("/api/v2/customer-info").mock(
         return_value=httpx.Response(200, json={})
     )
     async with AlfaBankClient(access_token="eyJtoken", max_retries=0) as client:
@@ -63,7 +63,7 @@ async def test_access_token_auth_end_to_end(mock_api: respx.MockRouter) -> None:
 
 
 async def test_async_token_provider_used(mock_api: respx.MockRouter) -> None:
-    route = mock_api.get("/api/jp/v2/customer-info").mock(
+    route = mock_api.get("/api/v2/customer-info").mock(
         return_value=httpx.Response(200, json={})
     )
 
@@ -100,9 +100,16 @@ async def test_aclose_is_idempotent() -> None:
 
 
 async def test_injected_http_client_not_closed(mock_api: respx.MockRouter) -> None:
-    mock_api.get("/api/jp/v2/customer-info").mock(return_value=httpx.Response(200, json={}))
+    mock_api.get("/api/v2/customer-info").mock(return_value=httpx.Response(200, json={}))
     external = httpx.AsyncClient(base_url=PRODUCTION_BASE_URL)
     async with AlfaBankClient(api_key="k", http_client=external, max_retries=0) as client:
         await client.customer.info()
     assert external.is_closed is False
     await external.aclose()
+
+
+async def test_client_exposes_webhooks_resource() -> None:
+    from alfabank.resources.webhooks import WebhooksResource
+
+    async with AlfaBankClient(api_key="k", max_retries=0) as client:
+        assert isinstance(client.webhooks, WebhooksResource)

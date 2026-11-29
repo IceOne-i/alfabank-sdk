@@ -58,6 +58,16 @@ from alfabank.models import (
     StatementSummary,
     SwiftTransfer,
     Transaction,
+    Webhook,
+    WebhookActionType,
+    WebhookCreate,
+    WebhookData,
+    WebhookEvent,
+    WebhookObject,
+    WebhookPage,
+    WebhookPagePagination,
+    WebhookUpdate,
+    parse_webhook_events,
 )
 
 try:
@@ -106,5 +116,15 @@ __all__ = [  # noqa: RUF022 - sorted() order is mandated by test_all_is_sorted; 
     "StatementSummary",
     "SwiftTransfer",
     "Transaction",
+    "Webhook",
+    "WebhookActionType",
+    "WebhookCreate",
+    "WebhookData",
+    "WebhookEvent",
+    "WebhookObject",
+    "WebhookPage",
+    "WebhookPagePagination",
+    "WebhookUpdate",
     "__version__",
+    "parse_webhook_events",
 ]

@@ -11,26 +11,26 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest]
-        python-version: ["3.10", "3.11", "3.12", "3.13"]
+        python-version: ["3.13", "3.14", "3.15"]
         include:
           - os: windows-latest
-            python-version: "3.12"
+            python-version: "3.13"
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0  # hatch-vcs needs tags
+      - uses: astral-sh/setup-uv@v10.4.0
+        with:
+          enable-cache: true
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-          cache: pip
       - name: Install
-        run: |
-          python -m pip install --upgrade pip
-          pip install -e ".[dev]"
+        run: uv sync --locked --extra dev
       - name: Ruff
-        run: python -m ruff check src tests examples
+        run: uv run --locked ruff check src tests examples
       - name: Mypy
-        run: python -m mypy src/alfabank
+        run: uv run --locked mypy src/alfabank
       - name: Pytest
-        run: python -m pytest --cov=alfabank --cov-report=term-missing
+        run: uv run --locked pytest --cov=alfabank --cov-report=term-missing

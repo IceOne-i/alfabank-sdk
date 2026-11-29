@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 from decimal import Decimal
 from typing import Any
 
@@ -29,7 +29,7 @@ def test_statement_page_parses_bank_mock(load_mock: Callable[[str], Any]) -> Non
     assert tx.number == "1843"
     assert tx.payment_purpose == "НДС не облагается"
     assert tx.document_date == date(2021, 10, 7)
-    assert tx.operation_date == datetime(2018, 12, 31, tzinfo=timezone.utc)
+    assert tx.operation_date == datetime(2018, 12, 31, tzinfo=UTC)
     assert isinstance(tx.amount.amount, Decimal)
     assert tx.amount.amount == Decimal("1.01")
     assert tx.amount.currency_name == "USD"

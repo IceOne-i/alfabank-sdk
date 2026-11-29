@@ -34,7 +34,7 @@ async def test_info_hits_versioned_path_and_parses(
     mock_api: respx.MockRouter,
     load_mock: Callable[[str], Any],
 ) -> None:
-    route = mock_api.get("/api/jp/v2/customer-info").mock(
+    route = mock_api.get("/api/v2/customer-info").mock(
         return_value=httpx.Response(
             200, json=load_mock("customer-info/customer-info-v2.json")
         )
@@ -44,4 +44,4 @@ async def test_info_hits_versioned_path_and_parses(
     assert info.inn == "0000000000"
     assert len(info.accounts) == 1
     assert route.call_count == 1
-    assert route.calls.last.request.url.path == "/api/jp/v2/customer-info"
+    assert route.calls.last.request.url.path == "/api/v2/customer-info"
